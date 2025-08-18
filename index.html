@@ -1296,21 +1296,25 @@
             
             // Show/hide appropriate input sections
             if (mode === 'winner') {
+                // ALWAYS show the constituency input section in winner mode so party buttons are visible
+                document.getElementById('constituencyInputSection').style.display = 'block';
                 document.getElementById('winnerOnlySection').style.display = 'block';
                 document.getElementById('detailedInputSection').style.display = 'none';
                 document.getElementById('percentageValidation').style.display = 'none';
+                document.getElementById('noSelection').style.display = 'none';
                 
-                // Clear current constituency selection in winner mode
-                selectedConstituency = null;
-                document.getElementById('constituencyInputSection').style.display = 'none';
-                document.getElementById('noSelection').style.display = 'block';
-                
-                // Clear any party selection when entering winner mode
-                clearWinnerSelection();
+                // Update constituency name to show it's in winner mode
+                document.getElementById('constituencyName').textContent = 'Winner Only Mode - Select Party & Click Constituencies';
                 
             } else {
                 document.getElementById('winnerOnlySection').style.display = 'none';
                 document.getElementById('detailedInputSection').style.display = 'block';
+                
+                // Hide constituency section until a constituency is selected
+                if (!selectedConstituency) {
+                    document.getElementById('constituencyInputSection').style.display = 'none';
+                    document.getElementById('noSelection').style.display = 'block';
+                }
                 
                 // Update input labels for percentage/count modes
                 const labels = mode === 'percentage' ? 'Percentage:' : 'Vote Count:';
